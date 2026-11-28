@@ -1,0 +1,62 @@
+```mermaid
+classDiagram
+    class Usuario {
+        +INTEGER id_usuario
+        -TEXT nombre
+    }
+    class Lenguaje {
+        +INTEGER id_lenguaje
+        -TEXT nombre
+    }
+    class Proyecto {
+        +TEXT id_proyecto
+        -TEXT nombre
+    }
+    class Analisis {
+        +TEXT id_analisis
+        -TEXT id_proyecto
+        -INTEGER id_usuario
+        -TEXT ejecutado_en
+        -TEXT estado
+        -INTEGER duracion_ms
+        -INTEGER total_archivos
+        -INTEGER total_lineas
+        -INTEGER total_componentes
+        -INTEGER total_nodos
+        -INTEGER tiene_ciclos
+        -TEXT error_tipo
+    }
+    class Componente {
+        +TEXT id_componente
+        -TEXT id_analisis
+        -INTEGER id_lenguaje
+        -TEXT nombre
+        -TEXT estereotipo
+        -INTEGER archivos
+        -INTEGER lineas
+        -INTEGER nivel
+    }
+    class Dependencia {
+        +INTEGER id_dependencia
+        -TEXT id_analisis
+        -TEXT id_origen
+        -TEXT id_destino
+    }
+    class NodoDespliegue {
+        +TEXT id_nodo
+        -TEXT id_analisis
+        -TEXT nombre
+        -TEXT tipo
+        -TEXT puertos
+    }
+    Proyecto "1" --> "*" Analisis : id_proyecto
+    Usuario "1" --> "*" Analisis : id_usuario
+    Analisis "1" --> "*" Componente : id_analisis
+    Lenguaje "1" --> "*" Componente : id_lenguaje
+    Analisis "1" --> "*" Dependencia : id_analisis
+    Componente "1" --> "*" Dependencia : id_analisis
+    Componente "1" --> "*" Dependencia : id_origen
+    Componente "1" --> "*" Dependencia : id_analisis
+    Componente "1" --> "*" Dependencia : id_destino
+    Analisis "1" --> "*" NodoDespliegue : id_analisis
+```

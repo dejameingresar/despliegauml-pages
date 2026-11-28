@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diccionario de datos - DespliegaUML</title>
+<style>
+@font-face{font-family:'Oswald';src:url('/fuentes/oswald.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('/fuentes/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{--paper:#F3F6F1;--paper2:#E9EFE6;--ink:#0D1512;--muted:#57675F;--line:#C6D3C9;--verde:#00B368;--verde-ink:#00713F;--verde-soft:#D7F5E4;--celeste:#4FD2F5;--celeste-ink:#046582;--fh:'Oswald','Arial Narrow',Impact,sans-serif;--fm:'JetBrains Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:15.5px;line-height:1.62}
+a{color:var(--verde-ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--verde) 50%,transparent)}
+a:hover{background:var(--verde-soft)}
+.bar{position:sticky;top:0;z-index:51;height:5px;background:linear-gradient(90deg,var(--verde) 0 55%,var(--celeste) 55% 100%)}
+.w{max-width:900px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{position:sticky;top:5px;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px)}
+.brand{font-family:var(--fh);font-weight:600;font-size:20px;text-transform:uppercase;border:0;letter-spacing:.02em}
+.brand span{color:var(--verde-ink)}
+.mono{font-family:var(--fm);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:0}
+header{padding:clamp(26px,4vw,44px) 0 20px;border-bottom:1px solid var(--line)}
+header h1{font-family:var(--fh);font-weight:500;font-size:clamp(30px,4.6vw,52px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;margin:10px 0 0}
+main{padding:clamp(26px,4vw,44px) 0 60px}
+h2{font-family:var(--fh);font-weight:500;font-size:clamp(22px,2.8vw,30px);text-transform:uppercase;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:15.5px;margin:24px 0 6px;color:var(--celeste-ink);font-family:var(--fm);font-weight:600}
+h4{font-size:15px;margin:18px 0 4px}
+p{margin:0 0 12px;color:#22302A}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:5px}
+code{font-family:var(--fm);font-size:12.5px;background:var(--paper2);border:1px solid var(--line);padding:1px 5px}
+pre{background:var(--ink);color:#EAF2EC;padding:14px 16px;overflow-x:auto;border-left:3px solid var(--verde)}
+pre code{background:none;border:0;color:inherit;font-size:12.5px;padding:0}
+pre.informe{white-space:pre;font-size:12.5px;line-height:1.5;background:#FFFFFF;border:1px solid var(--line);color:#22302A;padding:18px}
+table{border-collapse:collapse;width:100%;margin:14px 0 18px;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--verde-soft);font-family:var(--fm);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em}
+tbody tr:nth-child(even){background:#FAFCF9}
+blockquote{margin:14px 0;padding:10px 16px;background:var(--paper2);border-left:3px solid var(--celeste);color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:12.5px}
+</style></head><body>
+<div class="bar"></div>
+<div class="top"><div class="w">
+  <a class="brand" href="/index.html">Despliega<span>UML</span></a>
+  <a class="mono" href="/tecnica.html">Documentacion tecnica</a>
+</div></div>
+<header><div class="w">
+  <span class="mono">Documento generado del repositorio</span>
+  <h1>Diccionario de datos</h1>
+</div></header>
+<main><div class="w">
+<h1>Diccionario de datos</h1>
+<p>Generado automaticamente desde <code>app/db/esquema.sql</code> con <code>app/db/documentar.ps1</code>.</p>
+<p>Tablas: <strong>7</strong></p>
+<h2>Resumen de tablas</h2>
+<table><thead><tr><th>Tabla</th><th>Columnas</th><th>Claves foraneas</th><th>Descripcion</th></tr></thead><tbody>
+<tr><td><code>usuario</code></td><td>2</td><td>0</td><td>Operador local anonimo; no recopila cuenta ni correo.</td></tr>
+<tr><td><code>lenguaje</code></td><td>2</td><td>0</td><td>Lenguajes observados en componentes analizados.</td></tr>
+<tr><td><code>proyecto</code></td><td>2</td><td>0</td><td>Proyecto identificado por SHA256 de su ruta, sin almacenar ruta absoluta.</td></tr>
+<tr><td><code>analisis</code></td><td>12</td><td>2</td><td>Ciclo de vida de cada ejecucion.</td></tr>
+<tr><td><code>componente</code></td><td>8</td><td>2</td><td>Componentes con su clasificacion UML y metricas.</td></tr>
+<tr><td><code>dependencia</code></td><td>4</td><td>5</td><td>Aristas cuyos extremos pertenecen al mismo analisis.</td></tr>
+<tr><td><code>nodo_despliegue</code></td><td>5</td><td>1</td><td>Nodos inferidos; no certifican infraestructura desplegada.</td></tr>
+</tbody></table>
+<h2>Tabla <code>usuario</code></h2>
+<p>Operador local anonimo; no recopila cuenta ni correo.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_usuario</code></td><td>INTEGER</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>nombre</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+</tbody></table>
+<h2>Tabla <code>lenguaje</code></h2>
+<p>Lenguajes observados en componentes analizados.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_lenguaje</code></td><td>INTEGER</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>nombre</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+</tbody></table>
+<h2>Tabla <code>proyecto</code></h2>
+<p>Proyecto identificado por SHA256 de su ruta, sin almacenar ruta absoluta.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_proyecto</code></td><td>TEXT</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>nombre</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+</tbody></table>
+<h2>Tabla <code>analisis</code></h2>
+<p>Ciclo de vida de cada ejecucion.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_analisis</code></td><td>TEXT</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>id_proyecto</code></td><td>TEXT</td><td>FK</td><td>No</td><td></td></tr>
+<tr><td><code>id_usuario</code></td><td>INTEGER</td><td>FK</td><td>No</td><td><code>1</code></td></tr>
+<tr><td><code>ejecutado_en</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>estado</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>duracion_ms</code></td><td>INTEGER</td><td></td><td>No</td><td><code>0</code></td></tr>
+<tr><td><code>total_archivos</code></td><td>INTEGER</td><td></td><td>No</td><td><code>0</code></td></tr>
+<tr><td><code>total_lineas</code></td><td>INTEGER</td><td></td><td>No</td><td><code>0</code></td></tr>
+<tr><td><code>total_componentes</code></td><td>INTEGER</td><td></td><td>No</td><td><code>0</code></td></tr>
+<tr><td><code>total_nodos</code></td><td>INTEGER</td><td></td><td>No</td><td><code>0</code></td></tr>
+<tr><td><code>tiene_ciclos</code></td><td>INTEGER</td><td></td><td>No</td><td><code>0</code></td></tr>
+<tr><td><code>error_tipo</code></td><td>TEXT</td><td></td><td>Si</td><td></td></tr>
+</tbody></table>
+<p><strong>Referencias:</strong></p>
+<ul>
+<li><code>id_proyecto</code> -&gt; <code>proyecto.id_proyecto</code></li>
+<li><code>id_usuario</code> -&gt; <code>usuario.id_usuario</code></li>
+</ul>
+<h2>Tabla <code>componente</code></h2>
+<p>Componentes con su clasificacion UML y metricas.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_componente</code></td><td>TEXT</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>id_analisis</code></td><td>TEXT</td><td>FK</td><td>No</td><td></td></tr>
+<tr><td><code>id_lenguaje</code></td><td>INTEGER</td><td>FK</td><td>No</td><td></td></tr>
+<tr><td><code>nombre</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>estereotipo</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>archivos</code></td><td>INTEGER</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>lineas</code></td><td>INTEGER</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>nivel</code></td><td>INTEGER</td><td></td><td>No</td><td></td></tr>
+</tbody></table>
+<p><strong>Referencias:</strong></p>
+<ul>
+<li><code>id_analisis</code> -&gt; <code>analisis.id_analisis</code></li>
+<li><code>id_lenguaje</code> -&gt; <code>lenguaje.id_lenguaje</code></li>
+</ul>
+<h2>Tabla <code>dependencia</code></h2>
+<p>Aristas cuyos extremos pertenecen al mismo analisis.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_dependencia</code></td><td>INTEGER</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>id_analisis</code></td><td>TEXT</td><td>FK</td><td>No</td><td></td></tr>
+<tr><td><code>id_origen</code></td><td>TEXT</td><td>FK</td><td>No</td><td></td></tr>
+<tr><td><code>id_destino</code></td><td>TEXT</td><td>FK</td><td>No</td><td></td></tr>
+</tbody></table>
+<p><strong>Referencias:</strong></p>
+<ul>
+<li><code>id_analisis</code> -&gt; <code>analisis.id_analisis</code></li>
+<li><code>id_analisis</code> -&gt; <code>componente.id_analisis</code></li>
+<li><code>id_origen</code> -&gt; <code>componente.id_componente</code></li>
+<li><code>id_analisis</code> -&gt; <code>componente.id_analisis</code></li>
+<li><code>id_destino</code> -&gt; <code>componente.id_componente</code></li>
+</ul>
+<h2>Tabla <code>nodo_despliegue</code></h2>
+<p>Nodos inferidos; no certifican infraestructura desplegada.</p>
+<table><thead><tr><th>Columna</th><th>Tipo</th><th>Clave</th><th>Nulable</th><th>Por omision</th></tr></thead><tbody>
+<tr><td><code>id_nodo</code></td><td>TEXT</td><td>PK</td><td>No</td><td></td></tr>
+<tr><td><code>id_analisis</code></td><td>TEXT</td><td>FK</td><td>No</td><td></td></tr>
+<tr><td><code>nombre</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>tipo</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+<tr><td><code>puertos</code></td><td>TEXT</td><td></td><td>No</td><td></td></tr>
+</tbody></table>
+<p><strong>Referencias:</strong></p>
+<ul>
+<li><code>id_analisis</code> -&gt; <code>analisis.id_analisis</code></li>
+</ul>
+
+</div></main>
+<footer><div class="w">DespliegaUML - SI-784 Calidad y Pruebas de Software - Universidad Privada de Tacna</div></footer>
+</body></html>

@@ -1,0 +1,554 @@
+﻿<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DespliegaUML - Documentacion tecnica</title>
+<style>
+@font-face{font-family:'Oswald';src:url('fuentes/oswald.woff2') format('woff2');font-weight:200 700;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fuentes/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{--paper:#F3F6F1;--paper2:#E9EFE6;--ink:#0D1512;--muted:#57675F;--line:#C6D3C9;--verde:#00B368;--verde-ink:#00713F;--verde-soft:#D7F5E4;--celeste:#4FD2F5;--celeste-ink:#046582;--fh:"Oswald","Arial Narrow",Impact,sans-serif;--fm:"JetBrains Mono",ui-monospace,Consolas,monospace;--fb:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fb);font-size:15px;line-height:1.55}
+a{color:var(--verde-ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--verde) 50%,transparent)}
+a:hover{background:var(--verde-soft)}
+.bar{position:sticky;top:0;z-index:51;height:5px;background:linear-gradient(90deg,var(--verde) 0 55%,var(--celeste) 55% 100%)}
+.w{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{position:sticky;top:5px;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .w{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,40px)}
+.brand{font-family:var(--fh);font-weight:600;font-size:20px;text-transform:uppercase;border:0;letter-spacing:.02em}
+.brand span{color:var(--verde-ink)}
+.mono{font-family:var(--fm);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+header{padding:clamp(30px,5vw,56px) 0 26px;border-bottom:1px solid var(--line)}
+h1{font-family:var(--fh);font-weight:500;font-size:clamp(34px,5.5vw,64px);line-height:.96;text-transform:uppercase;letter-spacing:-.015em;margin:14px 0 12px}
+header .sub{color:var(--muted);max-width:70ch;font-size:14.5px}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+nav a{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border:0;color:var(--muted)}
+nav a:hover{color:var(--ink);background:none}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--line)}
+.specs div{padding:20px 18px 20px 0;border-right:1px solid var(--line)}
+.specs div:last-child{border-right:0}
+.specs b{display:block;font-family:var(--fh);font-weight:500;font-size:clamp(26px,3.4vw,38px);line-height:1}
+.specs b i{font-style:normal;color:var(--verde-ink);font-size:.62em}
+.specs span{display:block;margin-top:5px;font-family:var(--fm);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+section{padding:clamp(32px,5vw,56px) 0;border-bottom:1px solid var(--line);scroll-margin-top:86px}
+.head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.num{font-family:var(--fm);font-size:12px;color:var(--verde-ink);letter-spacing:.1em}
+h2{font-family:var(--fh);font-weight:500;font-size:clamp(24px,3.2vw,36px);text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.meta{color:var(--muted);font-size:13.5px;margin:0 0 18px;max-width:78ch}
+h3{font-family:var(--fm);font-weight:400;font-size:13px;letter-spacing:.02em;margin:26px 0 2px;padding-top:14px;border-top:1px solid var(--line);color:var(--celeste-ink)}
+.mod{color:var(--muted);font-family:var(--fm);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.fn{border:1px solid var(--line);border-left:3px solid var(--verde);padding:12px 16px;margin:8px 0;background:#fff}
+.fn .n{font-family:var(--fm);font-size:14px;font-weight:600}
+.fn .p{font-family:var(--fm);font-size:11.5px;color:var(--celeste-ink);margin:3px 0 6px}
+.fn .d{font-size:14px;color:#2B3830}
+.fn .l{font-family:var(--fm);font-size:10.5px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+code{background:var(--paper2);border:1px solid var(--line);padding:1px 5px;font-family:var(--fm);font-size:12px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.links a{display:block;padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-top:0;color:var(--ink)}
+.links a:hover{background:var(--verde-soft)}
+.links span{display:block;font-family:var(--fm);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:3px}
+.links b{font-weight:600;font-size:14.5px}
+footer{padding:30px 0 44px;color:var(--muted);font-size:13px}
+footer .mono{display:block;margin-bottom:5px}
+</style></head><body>
+<div class="bar"></div>
+<div class="top"><div class="w">
+  <a class="brand" href="index.html">Despliega<span>UML</span></a>
+  <a class="mono" href="index.html" style="border:0">Volver al inicio</a>
+</div></div>
+<header><div class="w">
+  <span class="mono">Referencia generada del codigo</span>
+  <h1>Documentacion<br>tecnica</h1>
+  <div class="sub">Modulos, funciones, parametros y proposito extraidos del arbol de sintaxis de PowerShell. Generada el 2026-11-28 02:27 por Patrick Rodriguez Cardenas y Nicole Rios Cohaila - SI-784 - UPT.</div>
+</div></header>
+<div class="w">
+<nav>
+  <a href="#api">API de los modulos</a>
+  <a href="#db">Base de datos</a>
+  <a href="doc/dashboard.html">Dashboard</a>
+  <a href="doc/informe-despliegauml.html">Informe</a>
+  <a href="index.html">Instalacion</a>
+</nav>
+</div>
+<div class="w"><div class="specs">
+  <div><b>11</b><span>Modulos</span></div>
+  <div><b>78</b><span>Funciones</span></div>
+  <div><b>3348</b><span>Lineas</span></div>
+  <div><b>-</b><span>Comprobaciones - - fallos</span></div>
+</div></div>
+<section id="api"><div class="w">
+  <div class="head"><span class="num">01</span><h2>API de los modulos</h2></div>
+  <p class="meta">Cada modulo con sus funciones, sus parametros y su proposito. Se extrae del propio codigo con el arbol de sintaxis de PowerShell: no se edita a mano.</p>
+<h3>app/db/dashboard.ps1</h3>
+<div class="mod">54 lineas - 1 funciones</div>
+<div class="fn">
+  <div class="n">ConvertTo-HtmlText</div>
+  <div class="l">1 lineas</div>
+</div>
+<h3>app/db/documentar.ps1</h3>
+<div class="mod">181 lineas - 0 funciones</div>
+<div class="fn"><div class="d" style="color:var(--muted)">Script de entrada: ejecuta el flujo sin declarar funciones.</div></div>
+<h3>app/DespliegaUML.ps1</h3>
+<div class="mod">276 lineas - 3 funciones</div>
+<div class="fn">
+  <div class="n">Get-RutaModulos</div>
+  <div class="d">Solo se cargan modulos de la copia local revisada.</div>
+  <div class="l">6 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Invoke-ClonarRepositorio</div>
+  <div class="p">$Direccion</div>
+  <div class="d">git escribe el progreso en stderr. Con $ErrorActionPreference=&apos;Stop&apos;, un &apos;2&gt;&amp;1&apos; convierte ese stderr en error terminante y aborta la clonacion aunque el clon haya funcionado. Por eso se aisla: se baja a &apos;Continue&apos; dentro del bloque y se decide por el codigo de salida y por el disco.</div>
+  <div class="l">27 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Show-MenuConsola</div>
+  <div class="l">18 lineas</div>
+</div>
+<h3>app/Instalar.ps1</h3>
+<div class="mod">163 lineas - 3 funciones</div>
+<div class="fn">
+  <div class="n">Get-RutaScript</div>
+  <div class="d">Si hay copia local se usa esa; si no (ejecucion remota con irm), se descarga a una carpeta del usuario para que la orden siga funcionando despues de cerrar esta sesion.</div>
+  <div class="l">32 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-BloquePerfil</div>
+  <div class="p">$RutaDestino</div>
+  <div class="d">Bloque que se escribe en el perfil. Define la funcion &quot;despliega&quot;, que reenvia todos los argumentos al script. Se guarda la ruta del script para que la orden siga funcionando aunque se cambie de carpeta.</div>
+  <div class="l">13 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-RutaPerfil</div>
+  <div class="d">En PowerShell 5.1 el perfil por defecto no siempre existe.</div>
+  <div class="l">5 lineas</div>
+</div>
+<h3>app/lib/Analizador.ps1</h3>
+<div class="mod">800 lineas - 20 funciones</div>
+<div class="fn">
+  <div class="n">Test-RutaIgnorada</div>
+  <div class="p">$Nombre</div>
+  <div class="l">7 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-ArchivosProyecto</div>
+  <div class="p">$Ruta, $MaxArchivos</div>
+  <div class="d">Devuelve los archivos de codigo del proyecto, sin las carpetas ignoradas.</div>
+  <div class="l">31 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-LenguajeDeArchivo</div>
+  <div class="p">$NombreArchivo</div>
+  <div class="l">6 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-TipoProyecto</div>
+  <div class="p">$Ruta, $Archivos</div>
+  <div class="d">Detecta las tecnologias presentes en la raiz del proyecto.</div>
+  <div class="l">114 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-NombreProyecto</div>
+  <div class="p">$Ruta, $NombreSugerido</div>
+  <div class="d">Un nombre explicito (por ejemplo, el del repositorio clonado) manda sobre lo que declare el manifiesto: es el nombre con el que la persona conoce el proyecto, no el nombre interno del paquete.</div>
+  <div class="l">27 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-CarpetaModulo</div>
+  <div class="p">$RutaRaiz, $RutaArchivo</div>
+  <div class="d">Determina la carpeta de primer nivel a la que pertenece un archivo, relativa a la raiz del proyecto. Es la unidad del diagrama de componentes.</div>
+  <div class="l">18 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-EstereotipoComponente</div>
+  <div class="p">$Nombre, $LenguajePrincipal</div>
+  <div class="d">Clasifica una carpeta en el estereotipo UML que le corresponde.</div>
+  <div class="l">21 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-DependenciaExterna</div>
+  <div class="p">$Ruta</div>
+  <div class="d">Extrae las dependencias de terceros declaradas por el proyecto.</div>
+  <div class="l">96 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Test-ArchivoAndamiaje</div>
+  <div class="p">$NombreArchivo</div>
+  <div class="d">Archivos de declaracion de tipos, de configuracion de herramientas y de envoltorio de build. No son modulos del sistema: en un proyecto Next.js, next-env.d.ts, next.config.ts y vitest.config.ts creaban un componente &quot;(raiz)&quot; que no representa nada del dominio, y en un proyecto Gradle los gradlew/build.gradle.kts hacian lo mismo.</div>
+  <div class="l">18 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Test-CarpetaDeConfiguracion</div>
+  <div class="p">$Nombre</div>
+  <div class="d">Carpetas de configuracion, metadatos o despliegue del repositorio. Su contenido (workflows, portadas del sitio, devcontainers) no son modulos del sistema y no deben formar componentes.</div>
+  <div class="l">8 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-Componentes</div>
+  <div class="p">$Ruta, $Archivos</div>
+  <div class="d">modulos del sistema y no deben formar componentes.</div>
+  <div class="l">54 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-ImportsDeArchivo</div>
+  <div class="p">$RutaArchivo, $Lenguaje</div>
+  <div class="d">Extrae las rutas importadas por un archivo (relativas y de paquete).</div>
+  <div class="l">60 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-MapaModulos</div>
+  <div class="p">$Ruta, $Componentes</div>
+  <div class="d">Mapa ruta-dotada -&gt; id de componente, para resolver los imports de Python. app/modelos/pedido.py produce las claves &quot;app.modelos.pedido&quot; y &quot;app.modelos&quot;.</div>
+  <div class="l">20 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-NamespacesDeclarados</div>
+  <div class="p">$Componentes</div>
+  <div class="d">Mapa namespace -&gt; id de componente, para resolver los &quot;using&quot; de C#/Java.</div>
+  <div class="l">17 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-DependenciasInternas</div>
+  <div class="p">$Ruta, $Componentes, $Externas</div>
+  <div class="d">Construye las dependencias entre componentes a partir de los imports.</div>
+  <div class="l">129 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-CiclosDependencia</div>
+  <div class="p">$Componentes, $Dependencias</div>
+  <div class="d">Detecta ciclos en el grafo de dependencias entre componentes (DFS).</div>
+  <div class="l">35 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Visitar</div>
+  <div class="d">0 = no visitado, 1 = en pila, 2 = terminado</div>
+  <div class="l">17 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-NivelesDependencia</div>
+  <div class="p">$Componentes, $Dependencias</div>
+  <div class="d">Agrupa los componentes por profundidad de dependencia. Nivel 0 = no depende de ningun otro componente (capa base). Nivel n = depende de al menos uno del nivel n-1.</div>
+  <div class="l">32 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">CalcularNivel</div>
+  <div class="d">Guarda contra ciclos: si ya se esta calculando, se corta en 0.</div>
+  <div class="l">15 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Invoke-AnalisisProyecto</div>
+  <div class="p">$Ruta, $NombreSugerido</div>
+  <div class="d">Punto de entrada: analiza el proyecto y devuelve el modelo completo.</div>
+  <div class="l">31 lineas</div>
+</div>
+<h3>app/lib/Despliegue.ps1</h3>
+<div class="mod">428 lineas - 8 funciones</div>
+<div class="fn">
+  <div class="n">Get-ArchivosDespliegue</div>
+  <div class="p">$Ruta, $Archivos</div>
+  <div class="d">Analizador de despliegue. Detecta los artefactos desplegables y los nodos fisicos donde se ejecutan, para construir el diagrama de despliegue.</div>
+  <div class="l">18 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-PuertosExpuestos</div>
+  <div class="p">$Ruta, $ArchivosDespliegue, $FuenteCodigo</div>
+  <div class="d">Extrae los puertos que el proyecto expone (Dockerfile, .env, codigo).</div>
+  <div class="l">45 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-ServiciosCompose</div>
+  <div class="p">$RutaArchivo</div>
+  <div class="d">Lee docker-compose y devuelve los servicios con su imagen y puertos. Parser por indentacion: los servicios son los hijos directos de &quot;services:&quot;.</div>
+  <div class="l">51 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-PipelinesCI</div>
+  <div class="p">$Ruta, $ArchivosDespliegue</div>
+  <div class="d">Detecta los pipelines de integracion continua y sus etapas.</div>
+  <div class="l">48 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-PlataformaDestino</div>
+  <div class="p">$Ruta, $ArchivosDespliegue, $Pipelines</div>
+  <div class="d">Deduce donde se publica la aplicacion a partir de los archivos presentes.</div>
+  <div class="l">54 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-NodosDespliegue</div>
+  <div class="p">$Ruta, $ArchivosDespliegue, $Pipelines, $Destinos, $ServiciosCompose, $Puertos, $Componentes</div>
+  <div class="d">Construye los nodos (hardware / entorno de ejecucion) del despliegue.</div>
+  <div class="l">127 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-ArtefactosDespliegue</div>
+  <div class="p">$Tipos, $Componentes, $HayBaseDeDatos</div>
+  <div class="d">Define los artefactos desplegables a partir del tipo de proyecto.</div>
+  <div class="l">39 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Invoke-AnalisisDespliegue</div>
+  <div class="p">$Modelo</div>
+  <div class="d">Punto de entrada: analiza el despliegue a partir del modelo del proyecto.</div>
+  <div class="l">33 lineas</div>
+</div>
+<h3>app/lib/Diagramas.ps1</h3>
+<div class="mod">265 lineas - 10 funciones</div>
+<div class="fn">
+  <div class="n">Get-AnchoConsola</div>
+  <div class="d">Renderizado de los diagramas en la consola. El diagrama de componentes se dibuja por niveles de dependencia; el de despliegue, por capas de infraestructura.</div>
+  <div class="l">7 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Write-Titulo</div>
+  <div class="p">$Texto</div>
+  <div class="l">8 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Write-Subtitulo</div>
+  <div class="p">$Texto</div>
+  <div class="l">6 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-ColorEstereotipo</div>
+  <div class="p">$Estereotipo</div>
+  <div class="l">12 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Write-DiagramaComponentes</div>
+  <div class="p">$Modelo</div>
+  <div class="d">Dibuja el diagrama de componentes agrupado por nivel de dependencia.</div>
+  <div class="l">69 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Write-DiagramaDespliegue</div>
+  <div class="p">$Modelo, $Despliegue</div>
+  <div class="d">Dibuja el diagrama de despliegue en capas de infraestructura.</div>
+  <div class="l">68 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Write-DependenciasExternas</div>
+  <div class="p">$Modelo</div>
+  <div class="l">11 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Write-InformeTexto</div>
+  <div class="p">$Modelo, $Despliegue</div>
+  <div class="d">Genera el informe completo como texto plano (para exportar).</div>
+  <div class="l">39 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Export-DiagramaMermaid</div>
+  <div class="p">$Modelo</div>
+  <div class="d">Exporta el diagrama de componentes en sintaxis Mermaid.</div>
+  <div class="l">16 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Export-DespliegueMermaid</div>
+  <div class="p">$Despliegue</div>
+  <div class="d">Nodos detectados, sin fabricar conexiones de despliegue.</div>
+  <div class="l">14 lineas</div>
+</div>
+<h3>app/lib/Dibujo.ps1</h3>
+<div class="mod">417 lineas - 17 funciones</div>
+<div class="fn">
+  <div class="n">Get-PaletaInterfaz</div>
+  <div class="p">$Tema</div>
+  <div class="l">7 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Set-TemaDiagrama</div>
+  <div class="p">$Tema</div>
+  <div class="l">6 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-ColorHex</div>
+  <div class="p">$Estereotipo</div>
+  <div class="l">5 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Convert-AColor</div>
+  <div class="p">$Hex</div>
+  <div class="l">8 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-Fuente</div>
+  <div class="p">$Tamano, $Estilo</div>
+  <div class="d">Devuelve una fuente disponible en el sistema. En Windows existe Segoe UI; en Linux se cae a las genericas.</div>
+  <div class="l">14 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-TextoRecortado</div>
+  <div class="p">$Texto, $Maximo</div>
+  <div class="l">6 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Draw-CajaGdi</div>
+  <div class="p">$G, $Caja, $ColorBorde, $Titulo, $Lineas</div>
+  <div class="d">Franja del estereotipo</div>
+  <div class="l">43 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Draw-FlechaGdi</div>
+  <div class="p">$G, $Origen, $Destino</div>
+  <div class="l">15 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-PuntosConexion</div>
+  <div class="p">$Origen, $Destino</div>
+  <div class="d">Una unica ruta ortogonal para la ventana, PNG y SVG.</div>
+  <div class="l">16 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-RutaConexionSvg</div>
+  <div class="p">$Origen, $Destino</div>
+  <div class="l">6 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Draw-DiagramaComponentes</div>
+  <div class="p">$Modelo, $Layout, $DesplazamientoY</div>
+  <div class="d">Dibuja el diagrama de componentes en un Bitmap (para la ventana o PNG).</div>
+  <div class="l">56 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Draw-DiagramaDespliegue</div>
+  <div class="p">$Modelo, $Despliegue, $Layout</div>
+  <div class="d">Dibuja el diagrama de despliegue en un Bitmap.</div>
+  <div class="l">53 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Convert-AXml</div>
+  <div class="p">$Texto</div>
+  <div class="l">4 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Export-DiagramaComponentesSvg</div>
+  <div class="p">$Modelo, $Layout, $RutaArchivo</div>
+  <div class="d">Exporta el diagrama de componentes a SVG. Consume el mismo layout que la ventana, de modo que ambos representan lo mismo.</div>
+  <div class="l">51 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Export-DiagramaDespliegueSvg</div>
+  <div class="p">$Modelo, $Despliegue, $Layout, $RutaArchivo</div>
+  <div class="l">56 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Export-DiagramaPng</div>
+  <div class="p">$Bitmap, $RutaArchivo</div>
+  <div class="l">5 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">New-ImagenZoom</div>
+  <div class="p">$Original, $Factor</div>
+  <div class="d">La imagen devuelta pertenece al llamador y debe liberarse con Dispose.</div>
+  <div class="l">8 lineas</div>
+</div>
+<h3>app/lib/Layout.ps1</h3>
+<div class="mod">215 lineas - 4 funciones</div>
+<div class="fn">
+  <div class="n">Get-LayoutComponentes</div>
+  <div class="p">$Modelo, $Ancho</div>
+  <div class="d">Devuelve la disposicion del diagrama de componentes. Las cajas se agrupan por nivel de dependencia; el nivel mas alto queda arriba y las flechas bajan hacia las dependencias.</div>
+  <div class="l">81 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-LayoutDespliegue</div>
+  <div class="p">$Modelo, $Despliegue, $Ancho</div>
+  <div class="d">Devuelve la disposicion del diagrama de despliegue, por capas.</div>
+  <div class="l">78 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Test-SolapamientoLayout</div>
+  <div class="p">$Layout</div>
+  <div class="d">Comprueba que ninguna caja se solape con otra. Es la invariante visual que un diagrama debe cumplir siempre.</div>
+  <div class="l">20 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Test-DentroDelLienzo</div>
+  <div class="p">$Layout</div>
+  <div class="d">Comprueba que todas las cajas caben dentro del lienzo.</div>
+  <div class="l">12 lineas</div>
+</div>
+<h3>app/lib/Persistencia.ps1</h3>
+<div class="mod">146 lineas - 8 funciones</div>
+<div class="fn">
+  <div class="n">Initialize-SqliteInterop</div>
+  <div class="d">SQLite local mediante winsqlite3, incluido en Windows 10/11.</div>
+  <div class="l">42 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Invoke-HistorialSql</div>
+  <div class="p">$BaseDatos, $Sql</div>
+  <div class="d">Solo SQL interno; integridad referencial en cada conexion.</div>
+  <div class="l">8 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">ConvertTo-SqlLiteral</div>
+  <div class="p">$Valor</div>
+  <div class="l">7 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Get-RutaHistorial</div>
+  <div class="l">4 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Initialize-Historial</div>
+  <div class="p">$BaseDatos</div>
+  <div class="d">Version desconocida o base sin version con datos: rechazar sin tocar tablas.</div>
+  <div class="l">23 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Start-AnalisisHistorial</div>
+  <div class="p">$BaseDatos, $Ruta, $Nombre</div>
+  <div class="l">11 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Complete-AnalisisHistorial</div>
+  <div class="p">$BaseDatos, $Id, $Modelo, $Despliegue, $DuracionMs, $ErrorTipo</div>
+  <div class="l">28 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">Invoke-AnalisisRegistrado</div>
+  <div class="p">$Ruta, $NombreSugerido, $BaseDatos, $SinHistorial</div>
+  <div class="d">Solo se persiste tipo de error, nunca contenido ni rutas del proyecto.</div>
+  <div class="l">20 lineas</div>
+</div>
+<h3>app/lib/Ventana.ps1</h3>
+<div class="mod">403 lineas - 4 funciones</div>
+<div class="fn">
+  <div class="n">Start-TrabajoInterfaz</div>
+  <div class="p">$Ruta, $DirectorioLib, $Historial, $SinHistorial, $Nombre</div>
+  <div class="d">Estudio de arquitectura en Windows Forms. Motor y layout compartidos.</div>
+  <div class="l">19 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">New-FormularioPrincipal</div>
+  <div class="p">$Modelo, $Despliegue, $LayoutComponentes, $LayoutDespliegue, $NombreProyecto, $RutaInicial, $Historial, $SinHistorial</div>
+  <div class="l">379 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">New-Boton</div>
+  <div class="p">$Texto, $Nombre, $Ancho, $Primario</div>
+  <div class="l">10 lineas</div>
+</div>
+<div class="fn">
+  <div class="n">New-Texto</div>
+  <div class="p">$Texto, $Nombre, $Alto</div>
+  <div class="l">5 lineas</div>
+</div>
+</div></section>
+<section id="db"><div class="w">
+  <div class="head"><span class="num">02</span><h2>Base de datos</h2></div>
+  <p class="meta">Esquema que guarda el historial de analisis y alimenta el dashboard.</p>
+  <div class="links">
+    <a href="doc/diagrama-componentes.mmd"><span>Modelo</span><b>Diagrama de componentes</b></a>
+    <a href="doc/diagrama-despliegue.mmd"><span>Modelo</span><b>Diagrama de despliegue</b></a>
+    <a href="doc/db/diccionario-de-datos.html"><span>Datos</span><b>Diccionario de datos</b></a>
+    <a href="doc/db/entidad-relacion.mmd"><span>Modelo</span><b>Diagrama entidad-relacion</b></a>
+    <a href="doc/db/clases.mmd"><span>Modelo</span><b>Diagrama de clases</b></a>
+    <a href="doc/dashboard.html"><span>Uso</span><b>Dashboard</b></a>
+  </div>
+</div></section>
+<footer><div class="w">
+  <span class="mono">DespliegaUML - documentacion generada automaticamente</span>
+  Universidad Privada de Tacna - Facultad de Ingenieria - SI-784 Calidad y Pruebas de Software
+</div></footer>
+</body></html>

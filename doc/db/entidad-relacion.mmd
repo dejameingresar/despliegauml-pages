@@ -1,0 +1,62 @@
+```mermaid
+erDiagram
+    USUARIO {
+        integer id_usuario PK
+        text nombre
+    }
+    LENGUAJE {
+        integer id_lenguaje PK
+        text nombre
+    }
+    PROYECTO {
+        text id_proyecto PK
+        text nombre
+    }
+    ANALISIS {
+        text id_analisis PK
+        text id_proyecto
+        integer id_usuario
+        text ejecutado_en
+        text estado
+        integer duracion_ms
+        integer total_archivos
+        integer total_lineas
+        integer total_componentes
+        integer total_nodos
+        integer tiene_ciclos
+        text error_tipo
+    }
+    COMPONENTE {
+        text id_componente PK
+        text id_analisis
+        integer id_lenguaje
+        text nombre
+        text estereotipo
+        integer archivos
+        integer lineas
+        integer nivel
+    }
+    DEPENDENCIA {
+        integer id_dependencia PK
+        text id_analisis
+        text id_origen
+        text id_destino
+    }
+    NODO_DESPLIEGUE {
+        text id_nodo PK
+        text id_analisis
+        text nombre
+        text tipo
+        text puertos
+    }
+    PROYECTO ||--o{ ANALISIS : "id_proyecto"
+    USUARIO ||--o{ ANALISIS : "id_usuario"
+    ANALISIS ||--o{ COMPONENTE : "id_analisis"
+    LENGUAJE ||--o{ COMPONENTE : "id_lenguaje"
+    ANALISIS ||--o{ DEPENDENCIA : "id_analisis"
+    COMPONENTE ||--o{ DEPENDENCIA : "id_analisis"
+    COMPONENTE ||--o{ DEPENDENCIA : "id_origen"
+    COMPONENTE ||--o{ DEPENDENCIA : "id_analisis"
+    COMPONENTE ||--o{ DEPENDENCIA : "id_destino"
+    ANALISIS ||--o{ NODO_DESPLIEGUE : "id_analisis"
+```

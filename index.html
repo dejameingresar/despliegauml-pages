@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DespliegaUML — arquitectura de un proyecto, sin dibujarla a mano</title>
+<meta name="description" content="Analiza el código de un proyecto y genera su diagrama de componentes y de despliegue. PowerShell, sin dependencias, con historial en SQLite.">
+<style>
+  @font-face{font-family:'Oswald';src:url('fuentes/oswald.woff2') format('woff2');font-weight:200 700;font-display:swap}
+  @font-face{font-family:'JetBrains Mono';src:url('fuentes/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+
+  :root{
+    --paper:#F3F6F1;
+    --paper-2:#E9EFE6;
+    --ink:#0D1512;
+    --muted:#57675F;
+    --line:#C6D3C9;
+    --verde:#00B368;
+    --verde-ink:#00713F;
+    --verde-soft:#D7F5E4;
+    --celeste:#4FD2F5;
+    --celeste-ink:#046582;
+    --celeste-soft:#DCF3FB;
+    --font-head:'Oswald','Arial Narrow',sans-serif;
+    --font-mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+    --font-body:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    --pad:clamp(18px,4vw,48px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--verde);color:#fff}
+  a{color:var(--verde-ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  a:hover{color:var(--verde-ink);background:var(--verde-soft)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--verde-ink);outline-offset:3px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;z-index:100;background:var(--verde);color:#fff;padding:8px 12px}
+  .w{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .dot{display:inline-block;width:7px;height:7px;background:var(--verde);margin-right:9px;vertical-align:middle}
+
+  /* cabecera */
+  .top{position:sticky;top:0;z-index:50;background:rgba(243,246,241,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .top .w{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:16px;padding-bottom:16px}
+  .brand{font-family:var(--font-head);font-weight:500;font-size:22px;letter-spacing:.04em;text-transform:uppercase;border:0;color:var(--ink)}
+  .brand span{color:var(--verde-ink)}
+  .top nav{display:flex;gap:20px;flex-wrap:wrap}
+  .top nav a{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:0;color:var(--muted)}
+  .top nav a:hover{color:var(--verde-ink);background:none}
+
+  /* portada */
+  .hero{padding:clamp(44px,7vw,96px) 0 clamp(34px,5vw,64px);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:clamp(28px,5vw,72px);align-items:center}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+  h1{font-family:var(--font-head);font-weight:400;font-size:clamp(46px,7.4vw,100px);line-height:.98;letter-spacing:-.03em;margin:0 0 26px;text-transform:uppercase}
+  h1 .accent{color:var(--verde-ink);background:linear-gradient(transparent 66%,var(--verde-soft) 66%)}
+  .lead{font-size:clamp(16px,1.6vw,19px);max-width:58ch;color:#243029;margin:0 0 34px}
+  .lead b{color:var(--ink);font-weight:600}
+
+  /* terminal */
+  .term{border:1px solid var(--ink);background:var(--ink);max-width:660px}
+  .term-body{display:block}
+  .cmd{padding:18px 20px;font-family:var(--font-mono);font-size:clamp(11px,1.15vw,13px);line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap;color:#EAF2EC;scrollbar-width:thin;scrollbar-color:#2A3A32 transparent}
+  .cmd::-webkit-scrollbar{height:6px;width:6px}
+  .cmd::-webkit-scrollbar-thumb{background:#2A3A32}
+  .cmd .p{color:var(--celeste)}
+  .cmd .h{color:#7F9A8C}
+  .after{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .after code{background:var(--paper-2);border:1px solid var(--line);padding:3px 8px;font-family:var(--font-mono);font-size:12px;color:#243029}
+  .after .ok{color:var(--verde-ink);font-family:var(--font-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
+
+  /* grafo hero */
+  .figure{margin:0}
+  .figure svg{display:block;width:100%;height:auto}
+  .figure figcaption{margin-top:10px;color:var(--muted);font-family:var(--font-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;text-align:right}
+
+  /* datos */
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-bottom:1px solid var(--line)}
+  .specs div{padding:26px var(--pad) 26px 0;border-right:1px solid var(--line)}
+  .specs div:last-child{border-right:0}
+  .specs b{display:block;font-family:var(--font-head);font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .specs b i{font-style:normal;color:var(--verde-ink)}
+  .specs span{display:block;margin-top:8px;font-family:var(--font-mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+  /* secciones */
+  section{padding:clamp(46px,6vw,84px) 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
+  h2{font-family:var(--font-head);font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.04;margin:0 0 12px;text-transform:uppercase;letter-spacing:-.025em}
+  h2 small{display:block;font-family:var(--font-body);font-weight:400;font-size:15px;text-transform:none;letter-spacing:0;color:var(--muted);margin-top:12px;max-width:64ch;line-height:1.6}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .card{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px;background:transparent}
+  .card h3{font-family:var(--font-head);font-weight:400;font-size:22px;letter-spacing:.01em;text-transform:uppercase;margin:0 0 10px}
+  .card p{margin:0;color:#2B3830;font-size:14.5px}
+  .card code{font-family:var(--font-mono);font-size:12px;color:var(--verde-ink);overflow-wrap:anywhere}
+  .card .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-ink);display:block;margin-bottom:16px}
+  .card:nth-child(2n) .tag{color:var(--celeste-ink)}
+
+  /* evidencia */
+  .evidence{width:100%;border-collapse:collapse;font-size:14px}
+  .evidence th,.evidence td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .evidence th{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+  .evidence td code{font-family:var(--font-mono);font-size:12px;color:var(--verde-ink);word-break:break-all}
+  .evidence td b{font-variant-numeric:tabular-nums;font-weight:600}
+
+  /* enlaces */
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .links a{display:block;padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-top:0;color:var(--ink);background:transparent}
+  .links a:hover{background:var(--verde-soft);border-bottom-color:var(--line)}
+  .links span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .links b{font-weight:600;font-size:15px}
+
+  footer{padding:38px 0 52px}
+  footer .w{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+  footer .mono{display:block;margin-bottom:6px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr}
+    .figure{max-width:520px}
+  }
+  @media (max-width:620px){
+    .top nav a:nth-child(-n+2){display:none}
+    .specs div{border-right:0;border-bottom:1px solid var(--line);padding-right:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="top"><div class="w">
+  <a class="brand" href="./">Despliega<span>UML</span></a>
+  <nav>
+    <a href="#instalar">Instalar</a>
+    <a href="#genera">Qué genera</a>
+    <a href="#evidencia">Evidencia</a>
+    <a href="tecnica.html">Doc técnica</a>
+    <a href="doc/dashboard.html">Dashboard</a>
+  </nav>
+</div></div>
+
+<header class="hero"><div class="w hero-grid" id="main">
+  <div>
+    <div class="meta">
+      <span class="mono"><span class="dot"></span>SI-784 · Calidad y Pruebas de Software</span>
+      <span class="mono">UPT · 2026-II</span>
+      <span class="mono">v2.1.3</span>
+    </div>
+    <h1>Analiza un proyecto.<br>Obtén su <span class="accent">arquitectura</span>.</h1>
+    <p class="lead">DespliegaUML lee el código y dibuja el <b>diagrama de componentes</b> y el <b>diagrama de despliegue</b>: módulos, dependencias, ciclos, nodos, puertos y pipelines. Sin configurar nada, sin ejecutar el proyecto analizado y sin dependencias externas.</p>
+
+    <div class="term" id="instalar">
+      <div class="term-body">
+        <div class="cmd"><span class="h"># PowerShell · sin administrador</span>
+<span class="p">irm</span> https://despliegauml.surge.sh/install.ps1 <span class="p">|</span> <span class="p">iex</span></div>
+      </div>
+    </div>
+    <div class="after">
+      <code>SHA256 verificado · sin administrador · Windows 10/11</code>
+      <span class="ok">6 componentes · 4 nodos · 2 dependencias</span>
+    </div>
+  </div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 520 520" role="img" aria-label="Grafo de componentes: app/lib es el núcleo; app/tests y app apuntan a él; tools, app/db e infra se detectan como componentes">
+      <g fill="none" stroke="#C6D3C9" stroke-width="1">
+        <line x1="260" y1="260" x2="260" y2="70"/>
+        <line x1="260" y1="260" x2="435" y2="155"/>
+        <line x1="260" y1="260" x2="435" y2="365"/>
+        <line x1="260" y1="260" x2="260" y2="450"/>
+        <line x1="260" y1="260" x2="85" y2="365"/>
+        <line x1="260" y1="260" x2="85" y2="155"/>
+      </g>
+      <g fill="none" stroke="#00B368" stroke-width="2">
+        <path d="M 435 155 Q 370 180 292 238"/>
+        <path d="M 260 70 Q 280 150 266 230"/>
+      </g>
+      <g fill="#00B368">
+        <path d="M 292 238 l -9 -9 v 18 z"/>
+        <path d="M 266 230 l -8 -10 l 16 0 z"/>
+      </g>
+      <circle cx="260" cy="260" r="46" fill="#D7F5E4" stroke="#00B368" stroke-width="2"/>
+      <circle cx="260" cy="260" r="7" fill="#00B368"/>
+      <g fill="#0D1512" font-family="JetBrains Mono, monospace" font-size="11" text-anchor="middle">
+        <text x="260" y="256">app/lib</text>
+        <text x="260" y="272" fill="#57675F" font-size="9">núcleo</text>
+        <text x="260" y="58">app/tests</text>
+        <text x="447" y="150">app</text>
+        <text x="447" y="377">tools</text>
+        <text x="260" y="474">app/db</text>
+        <text x="73" y="377">infra</text>
+        <text x="73" y="150">raíz</text>
+      </g>
+      <g fill="#00B368" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">
+        <circle cx="260" cy="70" r="4"/><circle cx="435" cy="155" r="4"/>
+      </g>
+      <g fill="none" stroke="#C6D3C9" stroke-width="1">
+        <circle cx="260" cy="260" r="120"/>
+        <circle cx="260" cy="260" r="190"/>
+      </g>
+    </svg>
+    <figcaption>Grafo generado por la propia herramienta</figcaption>
+  </figure>
+</div></header>
+
+<div class="specs"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+  <div><b>199<i>/199</i></b><span>Comprobaciones · 0 fallos</span></div>
+  <div><b>6<i>/6</i></b><span>Mutantes detectados</span></div>
+  <div><b>0<i>/0/0</i></b><span>Bugs · vulnerabilidades · hotspots</span></div>
+  <div><b>0</b><span>Hallazgos Snyk y Semgrep</span></div>
+  <div><b>6</b><span>Componentes detectados</span></div>
+</div></div>
+
+<section id="genera"><div class="w">
+  <h2>Qué genera<small>Dos vistas del mismo código, más el historial de lo que se analizó.</small></h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Componentes</span><h3>Módulos y dependencias</h3>
+      <p>Agrupa por carpeta y clasifica por estereotipo UML: servicio, datos, biblioteca, interfaz y pruebas. Marca ciclos y ordena por niveles.</p></div>
+    <div class="card"><span class="tag">Despliegue</span><h3>Nodos y artefactos</h3>
+      <p>Infiere nodos de hardware y entornos, los artefactos que alojan, los puertos expuestos, los destinos de publicación y los pipelines de CI.</p></div>
+    <div class="card"><span class="tag">Salidas</span><h3>Cinco formatos</h3>
+      <p>Markdown, Mermaid, JSON y las imágenes SVG y PNG de la pestaña activa, sin herramientas externas de diagramado.</p></div>
+    <div class="card"><span class="tag">Historial</span><h3>SQLite, sin servidor</h3>
+      <p>Cada análisis queda con estado, duración, métricas y errores. Transacciones y claves foráneas impiden cruzar análisis distintos.</p></div>
+    <div class="card"><span class="tag">Dashboard</span><h3>Uso real, no de muestra</h3>
+      <p>Conteos leídos de la base: análisis, proyectos, componentes, nodos y lenguajes. El HTML se escapa antes de publicarse.</p></div>
+    <div class="card"><span class="tag">Extensión</span><h3>VS Code incluido</h3>
+      <p>Cuatro comandos probados dentro de VS Code 1.147: panel Mermaid local, exportaciones reales y VSIX verificado por SHA256.</p></div>
+  </div>
+</div></section>
+
+<section id="evidencia"><div class="w">
+  <h2>Evidencia verificada<small>Cada número se puede abrir en el repositorio público.</small></h2>
+  <table class="evidence">
+    <thead><tr><th>Medida</th><th>Resultado</th><th>Archivo verificable</th></tr></thead>
+    <tbody>
+      <tr><td>Suites de prueba</td><td><b>199/199</b> en 7 suites</td><td><code>doc/evidencias/pruebas-ps51-resumen.json</code></td></tr>
+      <tr><td>Mutación</td><td><b>6/6</b> detectados</td><td><code>informes/PRUEBAS.md</code></td></tr>
+      <tr><td>SonarQube</td><td><b>0/0/0</b> · Quality Gate OK</td><td><code>doc/evidencias/sonar-metricas.json</code></td></tr>
+      <tr><td>Snyk IaC</td><td><b>0</b> hallazgos tras corregir MFA y WAF</td><td><code>doc/evidencias/snyk-iac.json</code></td></tr>
+      <tr><td>Semgrep</td><td><b>0</b> hallazgos · 3 reglas propias</td><td><code>doc/evidencias/semgrep.json</code></td></tr>
+      <tr><td>Contribuciones</td><td><b>50/50</b> por responsabilidades</td><td><code>CONTRIBUCIONES.md</code></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="w">
+  <h2>Cómo funciona<small>Un comando, dos diagramas y evidencia verificada.</small></h2>
+  <div class="grid">
+    <div class="card"><span class="tag">Un comando</span><h3>Instalación sin fricción</h3>
+      <p><code>irm https://despliegauml.surge.sh/install.ps1 | iex</code> descarga, verifica SHA256 y deja la orden <code>despliega</code> lista en el perfil. Sin administrador y sin clonar.</p></div>
+    <div class="card"><span class="tag">Sin ejecutar código</span><h3>Análisis estático y local</h3>
+      <p>Lee los archivos, no ejecuta el proyecto analizado. El código del usuario no sale del equipo y no necesita dependencias externas.</p></div>
+    <div class="card"><span class="tag">Evidencia abierta</span><h3>Todo verificable</h3>
+      <p>199 comprobaciones, mutaciones, SonarQube, Semgrep, Snyk y contribuciones están publicados con sus reportes en el repositorio.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Documentación y código<small>Generado desde el propio repositorio; el sitio se reconstruye con cada paquete.</small></h2>
+  <div class="links">
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1"><span>Repositorio</span><b>Código y evidencias</b></a>
+    <a href="tecnica.html"><span>Referencia</span><b>Documentación técnica</b></a>
+    <a href="doc/dashboard.html"><span>Uso registrado</span><b>Dashboard</b></a>
+    <a href="doc/informe-despliegauml.html"><span>Informe</span><b>Análisis del proyecto</b></a>
+    <a href="doc/db/diccionario-de-datos.html"><span>Base de datos</span><b>Diccionario de datos</b></a>
+    <a href="app/DespliegaUML.ps1"><span>Código</span><b>Punto de entrada</b></a>
+    <a href="https://despliegauml.surge.sh/extensiones/despliegauml-vscode.vsix"><span>VS Code</span><b>Extensión local (VSIX)</b></a>
+    <a href="https://despliegauml.surge.sh/paquetes/DespliegaUML-v2.1.0.zip"><span>Paquete</span><b>ZIP + SHA256</b></a>
+    <a href="https://despliegauml.surge.sh/install.ps1"><span>Instalador</span><b>install.ps1 verificado</b></a>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div><span class="mono">Proyecto</span>DespliegaUML · SI-784 Calidad y Pruebas de Software · v2.1.3</div>
+  <div><span class="mono">Equipo</span>Rodriguez Cardenas, Patrick (2022075751)<br>Rios Cohaila, Nicole (2022075745)</div>
+  <div><span class="mono">Docente</span>Cuadros Quiroga, Patrick Jose<br>Universidad Privada de Tacna</div>
+</div></footer>
+
+</body>
+</html>
