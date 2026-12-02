@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DespliegaUML — arquitectura de un proyecto, sin dibujarla a mano</title>
-<meta name="description" content="Analiza el código de un proyecto y genera su diagrama de componentes y de despliegue. PowerShell, sin dependencias, con historial en SQLite.">
+<meta name="description" content="Analiza el código de un proyecto y genera su diagrama de componentes y de despliegue. Python 3.11+, sin dependencias, con historial JSON.">
 <style>
   @font-face{font-family:'Oswald';src:url('fuentes/oswald.woff2') format('woff2');font-weight:200 700;font-display:swap}
   @font-face{font-family:'JetBrains Mono';src:url('fuentes/jetbrains-mono.woff2') format('woff2');font-weight:100 800;font-display:swap}
@@ -142,20 +142,20 @@
     <div class="meta">
       <span class="mono"><span class="dot"></span>SI-784 · Calidad y Pruebas de Software</span>
       <span class="mono">UPT · 2026-II</span>
-      <span class="mono">v2.1.3</span>
+      <span class="mono">v2.0.0</span>
     </div>
     <h1>Analiza un proyecto.<br>Obtén su <span class="accent">arquitectura</span>.</h1>
     <p class="lead">DespliegaUML lee el código y dibuja el <b>diagrama de componentes</b> y el <b>diagrama de despliegue</b>: módulos, dependencias, ciclos, nodos, puertos y pipelines. Sin configurar nada, sin ejecutar el proyecto analizado y sin dependencias externas.</p>
 
     <div class="term" id="instalar">
       <div class="term-body">
-        <div class="cmd"><span class="h"># PowerShell · sin administrador</span>
+        <div class="cmd"><span class="h"># PowerShell · Python 3.11+ · sin administrador</span>
 <span class="p">irm</span> https://despliegauml.surge.sh/install.ps1 <span class="p">|</span> <span class="p">iex</span></div>
       </div>
     </div>
     <div class="after">
       <code>SHA256 verificado · sin administrador · Windows 10/11</code>
-      <span class="ok">6 componentes · 4 nodos · 2 dependencias</span>
+      <span class="ok">Python 3.11+ · 9 vistas · JSON</span>
     </div>
   </div>
 
@@ -202,11 +202,11 @@
 </div></header>
 
 <div class="specs"><div class="w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-  <div><b>199<i>/199</i></b><span>Comprobaciones · 0 fallos</span></div>
+  <div><b>45<i>/45</i></b><span>Pruebas Python · 0 fallos</span></div>
   <div><b>6<i>/6</i></b><span>Mutantes detectados</span></div>
   <div><b>0<i>/0/0</i></b><span>Bugs · vulnerabilidades · hotspots</span></div>
   <div><b>0</b><span>Hallazgos Snyk y Semgrep</span></div>
-  <div><b>6</b><span>Componentes detectados</span></div>
+  <div><b>9</b><span>Vistas de diagrama</span></div>
 </div></div>
 
 <section id="genera"><div class="w">
@@ -232,10 +232,10 @@
   <table class="evidence">
     <thead><tr><th>Medida</th><th>Resultado</th><th>Archivo verificable</th></tr></thead>
     <tbody>
-      <tr><td>Suites de prueba</td><td><b>199/199</b> en 7 suites</td><td><code>doc/evidencias/pruebas-ps51-resumen.json</code></td></tr>
-      <tr><td>Mutación</td><td><b>6/6</b> detectados</td><td><code>informes/PRUEBAS.md</code></td></tr>
-      <tr><td>SonarQube</td><td><b>0/0/0</b> · Quality Gate OK</td><td><code>doc/evidencias/sonar-metricas.json</code></td></tr>
-      <tr><td>Snyk IaC</td><td><b>0</b> hallazgos tras corregir MFA y WAF</td><td><code>doc/evidencias/snyk-iac.json</code></td></tr>
+      <tr><td>Suites de prueba</td><td><b>45/45</b> en pytest</td><td><code>pruebas/</code></td></tr>
+      <tr><td>Mutación</td><td><b>6/6</b> detectados</td><td><code>pruebas/mutaciones.py</code></td></tr>
+      <tr><td>SonarQube</td><td><b>0/0/0</b> · Quality Gate OK</td><td><code>informes/SEGURIDAD.md</code></td></tr>
+      <tr><td>Snyk IaC</td><td><b>0</b> hallazgos</td><td><code>informes/SEGURIDAD.md</code></td></tr>
       <tr><td>Semgrep</td><td><b>0</b> hallazgos · 3 reglas propias</td><td><code>doc/evidencias/semgrep.json</code></td></tr>
       <tr><td>Contribuciones</td><td><b>50/50</b> por responsabilidades</td><td><code>CONTRIBUCIONES.md</code></td></tr>
     </tbody>
@@ -246,11 +246,11 @@
   <h2>Cómo funciona<small>Un comando, dos diagramas y evidencia verificada.</small></h2>
   <div class="grid">
     <div class="card"><span class="tag">Un comando</span><h3>Instalación sin fricción</h3>
-      <p><code>irm https://despliegauml.surge.sh/install.ps1 | iex</code> descarga, verifica SHA256 y deja la orden <code>despliega</code> lista en el perfil. Sin administrador y sin clonar.</p></div>
+      <p><code>irm https://despliegauml.surge.sh/install.ps1 | iex</code> descarga el paquete Python, verifica SHA256, crea un entorno virtual y deja <code>despliega</code> en PATH. Sin administrador y sin clonar.</p></div>
     <div class="card"><span class="tag">Sin ejecutar código</span><h3>Análisis estático y local</h3>
       <p>Lee los archivos, no ejecuta el proyecto analizado. El código del usuario no sale del equipo y no necesita dependencias externas.</p></div>
     <div class="card"><span class="tag">Evidencia abierta</span><h3>Todo verificable</h3>
-      <p>199 comprobaciones, mutaciones, SonarQube, Semgrep, Snyk y contribuciones están publicados con sus reportes en el repositorio.</p></div>
+      <p>45 pruebas, mutaciones, SonarQube, Semgrep, Snyk y contribuciones están publicados con sus reportes en el repositorio.</p></div>
   </div>
 </div></section>
 
@@ -264,13 +264,13 @@
     <a href="doc/db/diccionario-de-datos.html"><span>Base de datos</span><b>Diccionario de datos</b></a>
     <a href="app/DespliegaUML.ps1"><span>Código</span><b>Punto de entrada</b></a>
     <a href="https://despliegauml.surge.sh/extensiones/despliegauml-vscode.vsix"><span>VS Code</span><b>Extensión local (VSIX)</b></a>
-    <a href="https://despliegauml.surge.sh/paquetes/DespliegaUML-v2.1.0.zip"><span>Paquete</span><b>ZIP + SHA256</b></a>
+    <a href="https://despliegauml.surge.sh/paquetes/DespliegaUML-Python-v2.0.0.zip"><span>Paquete</span><b>ZIP + SHA256</b></a>
     <a href="https://despliegauml.surge.sh/install.ps1"><span>Instalador</span><b>install.ps1 verificado</b></a>
   </div>
 </div></section>
 
 <footer><div class="w">
-  <div><span class="mono">Proyecto</span>DespliegaUML · SI-784 Calidad y Pruebas de Software · v2.1.3</div>
+  <div><span class="mono">Proyecto</span>DespliegaUML · SI-784 Calidad y Pruebas de Software · v2.0.0</div>
   <div><span class="mono">Equipo</span>Rodriguez Cardenas, Patrick (2022075751)<br>Rios Cohaila, Nicole (2022075745)</div>
   <div><span class="mono">Docente</span>Cuadros Quiroga, Patrick Jose<br>Universidad Privada de Tacna</div>
 </div></footer>
