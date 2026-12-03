@@ -132,8 +132,8 @@
     <a href="#instalar">Instalar</a>
     <a href="#genera">Qué genera</a>
     <a href="#evidencia">Evidencia</a>
-    <a href="tecnica.html">Doc técnica</a>
-    <a href="doc/dashboard.html">Dashboard</a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1/blob/main/informes/PRUEBAS_REALES.md">Pruebas reales</a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1">Repositorio</a>
   </nav>
 </div></div>
 
@@ -145,7 +145,7 @@
       <span class="mono">v2.0.0</span>
     </div>
     <h1>Analiza un proyecto.<br>Obtén su <span class="accent">arquitectura</span>.</h1>
-    <p class="lead">DespliegaUML lee el código y dibuja el <b>diagrama de componentes</b> y el <b>diagrama de despliegue</b>: módulos, dependencias, ciclos, nodos, puertos y pipelines. Sin configurar nada, sin ejecutar el proyecto analizado y sin dependencias externas.</p>
+    <p class="lead">DespliegaUML lee el código y construye el <b>diagrama de componentes</b>, el <b>despliegue</b> y las <b>vistas C4</b>: módulos, dependencias, ciclos, nodos, puertos, pipelines y sistemas externos. Sin configurar nada, sin ejecutar el proyecto analizado y sin dependencias externas.</p>
 
     <div class="term" id="instalar">
       <div class="term-body">
@@ -155,7 +155,7 @@
     </div>
     <div class="after">
       <code>SHA256 verificado · sin administrador · Windows 10/11</code>
-      <span class="ok">Python 3.11+ · 9 vistas · JSON</span>
+      <span class="ok">Python 3.11+ · CLI + escritorio + VS Code</span>
     </div>
   </div>
 
@@ -210,20 +210,20 @@
 </div></div>
 
 <section id="genera"><div class="w">
-  <h2>Qué genera<small>Dos vistas del mismo código, más el historial de lo que se analizó.</small></h2>
+  <h2>Qué genera<small>Nueve vistas del mismo modelo, más historial y exportaciones.</small></h2>
   <div class="grid">
     <div class="card"><span class="tag">Componentes</span><h3>Módulos y dependencias</h3>
       <p>Agrupa por carpeta y clasifica por estereotipo UML: servicio, datos, biblioteca, interfaz y pruebas. Marca ciclos y ordena por niveles.</p></div>
     <div class="card"><span class="tag">Despliegue</span><h3>Nodos y artefactos</h3>
       <p>Infiere nodos de hardware y entornos, los artefactos que alojan, los puertos expuestos, los destinos de publicación y los pipelines de CI.</p></div>
-    <div class="card"><span class="tag">Salidas</span><h3>Cinco formatos</h3>
-      <p>Markdown, Mermaid, JSON y las imágenes SVG y PNG de la pestaña activa, sin herramientas externas de diagramado.</p></div>
-    <div class="card"><span class="tag">Historial</span><h3>SQLite, sin servidor</h3>
-      <p>Cada análisis queda con estado, duración, métricas y errores. Transacciones y claves foráneas impiden cruzar análisis distintos.</p></div>
-    <div class="card"><span class="tag">Dashboard</span><h3>Uso real, no de muestra</h3>
-      <p>Conteos leídos de la base: análisis, proyectos, componentes, nodos y lenguajes. El HTML se escapa antes de publicarse.</p></div>
-    <div class="card"><span class="tag">Extensión</span><h3>VS Code incluido</h3>
-      <p>Cuatro comandos probados dentro de VS Code 1.147: panel Mermaid local, exportaciones reales y VSIX verificado por SHA256.</p></div>
+    <div class="card"><span class="tag">Salidas</span><h3>Siete formatos</h3>
+      <p>JSON, Markdown, Mermaid, PlantUML, PNG, SVG y PDF desde el mismo modelo, sin herramientas externas de diagramado.</p></div>
+    <div class="card"><span class="tag">Historial</span><h3>JSON versionado</h3>
+      <p>Cada análisis guarda una copia JSON con estado, duración, métricas y errores; el CLI permite listar y comparar modelos.</p></div>
+    <div class="card"><span class="tag">C4</span><h3>Cuatro niveles</h3>
+      <p>Contexto, contenedores, componentes y código. El contexto infiere Azure, AWS, Google Cloud y dependencias externas.</p></div>
+    <div class="card"><span class="tag">Escritorio</span><h3>PySide6 + VS Code</h3>
+      <p>Explorador recursivo, nueve vistas, filtros y panel Mermaid en VS Code. El instalador registra el VSIX si detecta <code>code</code>.</p></div>
   </div>
 </div></section>
 
@@ -243,10 +243,10 @@
 </div></section>
 
 <section><div class="w">
-  <h2>Cómo funciona<small>Un comando, dos diagramas y evidencia verificada.</small></h2>
+  <h2>Cómo funciona<small>Un comando, nueve vistas y evidencia verificada.</small></h2>
   <div class="grid">
     <div class="card"><span class="tag">Un comando</span><h3>Instalación sin fricción</h3>
-      <p><code>irm https://despliegauml.surge.sh/install.ps1 | iex</code> descarga el paquete Python, verifica SHA256, crea un entorno virtual y deja <code>despliega</code> en PATH. Sin administrador y sin clonar.</p></div>
+      <p><code>irm https://despliegauml.surge.sh/install.ps1 | iex</code> descarga el paquete Python, verifica SHA256, crea un entorno virtual, deja <code>despliega</code> en PATH e instala la extensión de VS Code si <code>code</code> está disponible.</p></div>
     <div class="card"><span class="tag">Sin ejecutar código</span><h3>Análisis estático y local</h3>
       <p>Lee los archivos, no ejecuta el proyecto analizado. El código del usuario no sale del equipo y no necesita dependencias externas.</p></div>
     <div class="card"><span class="tag">Evidencia abierta</span><h3>Todo verificable</h3>
@@ -255,14 +255,14 @@
 </div></section>
 
 <section><div class="w">
-  <h2>Documentación y código<small>Generado desde el propio repositorio; el sitio se reconstruye con cada paquete.</small></h2>
+  <h2>Documentación y código<small>El repositorio, las pruebas reales y los paquetes verificables.</small></h2>
   <div class="links">
     <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1"><span>Repositorio</span><b>Código y evidencias</b></a>
-    <a href="tecnica.html"><span>Referencia</span><b>Documentación técnica</b></a>
-    <a href="doc/dashboard.html"><span>Uso registrado</span><b>Dashboard</b></a>
-    <a href="doc/informe-despliegauml.html"><span>Informe</span><b>Análisis del proyecto</b></a>
-    <a href="doc/db/diccionario-de-datos.html"><span>Base de datos</span><b>Diccionario de datos</b></a>
-    <a href="app/DespliegaUML.ps1"><span>Código</span><b>Punto de entrada</b></a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1/blob/main/informes/PRUEBAS_REALES.md"><span>Pruebas reales</span><b>Cinco repositorios UPT</b></a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1/tree/main/documentacion"><span>Referencia</span><b>Documentación técnica</b></a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1/tree/main/pruebas"><span>Pruebas</span><b>45 tests + mutaciones</b></a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1/blob/main/informes/SEGURIDAD.md"><span>Seguridad</span><b>Sonar, Snyk y Semgrep</b></a>
+    <a href="https://github.com/UPT-FAING-EPIS/si784-2026-ii-si784-2026-ii-proyecto-group-1/tree/main/despliegauml"><span>Código</span><b>Paquete Python</b></a>
     <a href="https://despliegauml.surge.sh/extensiones/despliegauml-vscode.vsix"><span>VS Code</span><b>Extensión local (VSIX)</b></a>
     <a href="https://despliegauml.surge.sh/paquetes/DespliegaUML-Python-v2.0.0.zip"><span>Paquete</span><b>ZIP + SHA256</b></a>
     <a href="https://despliegauml.surge.sh/install.ps1"><span>Instalador</span><b>install.ps1 verificado</b></a>
